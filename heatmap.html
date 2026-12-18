@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Peta Heatmap Desil - WebGIS Kota Payakumbuh</title>
+    
+    <!-- CSS Leaflet, Geocoder & Heatmap (HANYA FILE .CSS DI SINI) -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet-control-geocoder/dist/Control.Geocoder.css"/>
+    <link rel="stylesheet" href="heatmap.css">
+</head>
+<body>
+
+    <!-- Navigasi Atas -->
+    <header>
+        <div class="logo">🌐 <b>WEBGIS DESIL KOTA PAYAKUMBUH</b></div>
+        <nav class="nav-links">
+            <a href="Utama.html">⬅ Halaman Utama</a>
+            <a href="Desil.html">Sebaran Desil</a>
+            <a href="heatmap.html" class="active">Peta Heatmap</a>
+        </nav>
+    </header>
+
+    <!-- Kontainer Utama (Sidebar + Peta) -->
+    <div class="main-container">
+        
+        <!-- Sidebar Kontrol Heatmap -->
+        <aside class="sidebar">
+            <div class="toc-header">
+                <h3>Tabel</h3>
+                <p>Kepadatan Sebaran Desil Payakumbuh</p>
+            </div>
+
+            <!-- Bagian 1: Filter Kategori Desil untuk Heatmap -->
+            <div class="toc-section">
+                <h4>Filter Kategori Desil</h4>
+                <select id="filterHeatmapDesil">
+                    <option value="all">Semua Desil (1–4)</option>
+                    <option value="1">Khusus Desil 1 (Sangat Miskin)</option>
+                    <option value="2">Khusus Desil 2 (Miskin)</option>
+                    <option value="3">Khusus Desil 3 (Hampir Miskin)</option>
+                    <option value="4">Khusus Desil 4 (Rentan Miskin)</option>
+                    <option value="kk_ganda">Khusus Hunian KK Ganda (≥ 2 KK)</option>
+                </select>
+            </div>
+
+            <!-- Bagian 2: Pengaturan Visual Radius & Blur -->
+            <div class="toc-section">
+                <h4>Pengaturan Sebaran Panas</h4>
+                
+                <div class="slider-item">
+                    <label for="radiusSlider">Radius Titik: <b id="radiusVal">20</b> px</label>
+                    <input type="range" id="radiusSlider" min="5" max="50" value="20">
+                </div>
+
+                <div class="slider-item" style="margin-top: 12px;">
+                    <label for="blurSlider">Tingkat Blur: <b id="blurVal">15</b> px</label>
+                    <input type="range" id="blurSlider" min="5" max="40" value="15">
+                </div>
+            </div>
+
+            <!-- Bagian 3: Ringkasan Titik & Legenda Gradasi Warna -->
+            <div class="toc-section">
+                <h4>Ringkasan & Legenda Kepadatan</h4>
+                <div class="stat-highlight">
+                    <span>Total Titik Dianalisis:</span>
+                    <strong id="jumlahTitikHeat">0</strong> <small>titik</small>
+                </div>
+
+                <div class="legend-gradient-box">
+                    <div class="gradient-bar"></div>
+                    <div class="gradient-labels">
+                        <span>Rendah</span>
+                        <span>Sedang</span>
+                        <span>Sangat Padat</span>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Area Peta -->
+        <div class="map-wrapper">
+            <div id="map"></div>
+        </div>
+
+    </div>
+
+    <!-- 1. JavaScript Leaflet, Geocoder & jQuery -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+    <script src="https://unpkg.com/leaflet-control-geocoder/dist/Control.Geocoder.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+    <!-- 2. Google Maps API & GoogleMutant -->
+    <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyA_348a9TZDm_9-c-Z04OWY09hinFvxrU8" async defer></script>
+    <script src="https://unpkg.com/leaflet.gridlayer.googlemutant@latest/dist/Leaflet.GoogleMutant.js"></script>
+
+    <!-- 3. Plugin Wajib untuk Membaca GeoTIFF (.tif) Kernel Density -->
+    <script src="https://jsdelivr.net"></script>
+    <script src="https://cloudflare.com"></script>
+    <script src="https://unpkg.com/georaster-layer-for-leaflet/dist/georaster-layer-for-leaflet.min.js"></script>
+
+    <!-- 4. Logika Utama Heatmap -->
+    <script src="heatmap.js"></script>
+</body>
+</html>

@@ -1,0 +1,212 @@
+/* Reset Dasar */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    overflow: hidden;
+}
+
+/* Header & Navigasi */
+header {
+    background-color: #1e3a8a;
+    color: white;
+    padding: 12px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    z-index: 1001;
+}
+
+.nav-links {
+    display: flex;
+    gap: 10px;
+}
+
+.nav-links a {
+    color: white;
+    text-decoration: none;
+    padding: 8px 14px;
+    border-radius: 5px;
+    background-color: #2563eb;
+    font-size: 14px;
+    transition: background-color 0.2s;
+}
+
+.nav-links a:hover {
+    background-color: #1d4ed8;
+}
+
+.nav-links a.active {
+    background-color: #f59e0b;
+    font-weight: bold;
+    color: #000000;
+}
+
+/* Layout Utama: Sidebar di Kiri, Peta di Kanan */
+.main-container {
+    display: flex;
+    flex: 1;
+    height: calc(100vh - 56px);
+}
+
+/* Sidebar / Table of Contents */
+.sidebar {
+    width: 300px;
+    background-color: #f8fafc;
+    border-right: 1px solid #cbd5e1;
+    padding: 18px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.toc-header h3 {
+    font-size: 17px;
+    color: #1e3a8a;
+    margin-bottom: 4px;
+}
+
+.toc-header p {
+    font-size: 12px;
+    color: #64748b;
+}
+
+.toc-section {
+    background: white;
+    padding: 14px;
+    border-radius: 8px;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.toc-section h4 {
+    font-size: 13px;
+    color: #334155;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* Checkbox Layer */
+.checkbox-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    cursor: pointer;
+    color: #1e293b;
+}
+
+.checkbox-item input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    accent-color: #1e3a8a;
+    cursor: pointer;
+}
+
+/* Dropdown Filter */
+.toc-section select {
+    width: 100%;
+    padding: 8px 10px;
+    border-radius: 6px;
+    border: 1px solid #cbd5e1;
+    font-size: 14px;
+    background-color: #fff;
+    cursor: pointer;
+}
+
+/* Kotak Highlight Jumlah Terpilih */
+.stat-highlight {
+    background-color: #eff6ff;
+    border: 1px solid #bfdbfe;
+    border-radius: 6px;
+    padding: 12px;
+    text-align: center;
+    margin-bottom: 12px;
+}
+
+.stat-highlight span {
+    display: block;
+    font-size: 12px;
+    color: #1e40af;
+    margin-bottom: 4px;
+}
+
+.stat-highlight strong {
+    font-size: 26px;
+    color: #1e3a8a;
+}
+
+.stat-highlight small {
+    font-size: 13px;
+    color: #3b82f6;
+}
+
+/* Daftar Rincian & Simbol Warna */
+.stat-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.stat-list li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13px;
+    padding-bottom: 6px;
+    border-bottom: 1px dashed #e2e8f0;
+}
+
+.stat-list li:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.dot {
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    margin-right: 6px;
+    vertical-align: middle;
+}
+
+/* Area Peta */
+.map-wrapper {
+    flex: 1;
+    height: 100%;
+    position: relative;
+}
+
+#map {
+    width: 100%;
+    height: 100%;
+}
+
+/* Responsif untuk Layar HP */
+@media (max-width: 768px) {
+    .main-container {
+        flex-direction: column;
+    }
+    .sidebar {
+        width: 100%;
+        height: 45%;
+        border-right: none;
+        border-bottom: 1px solid #cbd5e1;
+    }
+    .map-wrapper {
+        height: 55%;
+    }
+}

@@ -1,0 +1,153 @@
+/* Reset Dasar */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    overflow: hidden;
+}
+
+/* Header & Navigasi */
+header {
+    background-color: #1e3a8a;
+    color: white;
+    padding: 12px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    z-index: 10;
+}
+
+.logo {
+    font-size: 16px;
+    letter-spacing: 0.5px;
+}
+
+.nav-links {
+    display: flex;
+    gap: 10px;
+}
+
+.nav-links a {
+    color: white;
+    text-decoration: none;
+    padding: 8px 14px;
+    border-radius: 5px;
+    background-color: #2563eb;
+    font-size: 14px;
+    transition: background-color 0.2s;
+}
+
+.nav-links a:hover {
+    background-color: #1d4ed8;
+}
+
+.nav-links a.active {
+    background-color: #f59e0b;
+    font-weight: bold;
+    color: #000000;
+}
+
+/* Jumbotron dengan Video Background */
+.jumbotron {
+    position: relative;
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 20px;
+    color: white;
+    overflow: hidden;
+    background-color: #0f172a;
+}
+
+.bg-video {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 100%;
+    height: 100%;
+    transform: translate(-50%, -50%);
+    object-fit: cover;
+    z-index: 1;
+}
+
+.overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(15, 23, 42, 0.55); /* Tingkat kegelapan 55% */
+    z-index: 2;
+}
+
+.jumbotron-content {
+    position: relative;
+    z-index: 3;
+    max-width: 720px;
+}
+
+.badge {
+    display: inline-block;
+    background-color: rgba(255, 255, 255, 0.15);
+    color: #fde047;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    margin-bottom: 18px;
+}
+
+.jumbotron h1 {
+    font-size: 40px;
+    line-height: 1.2;
+    margin-bottom: 18px;
+}
+
+.jumbotron p {
+    font-size: 17px;
+    line-height: 1.6;
+    color: #e2e8f0;
+    margin-bottom: 35px;
+}
+
+/* Tombol Tunggal Eksplorasi */
+.btn-eksplorasi {
+    display: inline-block;
+    background-color: #f59e0b;
+    color: #000000;
+    font-size: 18px;
+    font-weight: bold;
+    text-decoration: none;
+    padding: 15px 40px;
+    border-radius: 50px;
+    box-shadow: 0 6px 20px rgba(245, 158, 11, 0.4);
+    transition: all 0.25s ease;
+}
+
+.btn-eksplorasi:hover {
+    background-color: #fbbf24;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(245, 158, 11, 0.55);
+}
+
+/* Responsif Layar HP */
+@media (max-width: 600px) {
+    .jumbotron h1 {
+        font-size: 28px;
+    }
+    .jumbotron p {
+        font-size: 15px;
+    }
+}

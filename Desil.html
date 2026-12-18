@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sebaran Desil - WebGIS Kota Payakumbuh</title>
+    
+    <!-- CSS Leaflet.js (URL Lengkap) -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet-control-geocoder/dist/Control.Geocoder.css"/>
+    <link rel="stylesheet" href="https://maps.googleapis.com/maps/api/js?key=AIzaSyA_348a9TZDm_9-c-Z04OWY09hinFvxrU8"/>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet.gridlayer.googlemutant@latest/dist/Leaflet.GoogleMutant.js"/>
+    
+    <!-- CSS Eksternal Khusus Halaman Desil -->
+    <link rel="stylesheet" href="gayadesil.css">
+</head>
+<body>
+
+    <!-- Navigasi Atas -->
+    <header>
+        <div class="logo">🌐 <b>WEBGIS DESIL KOTA PAYAKUMBUH</b></div>
+        <nav class="nav-links">
+            <a href="index.html">⬅ Halaman Utama</a>
+            <a href="Desil.html" class="active">Sebaran Desil</a>
+        
+        </nav>
+    </header>
+
+    <!-- Kontainer Utama (Sidebar + Peta) -->
+    <div class="main-container">
+        
+        <!-- Sidebar / Table of Contents (TOC) di Samping -->
+        <aside class="sidebar">
+            <div class="toc-header">
+                <h3>Tabel</h3>
+                <p>Tampilan Layar dan Statistik Desil</p>
+            </div>
+
+            <!-- Bagian 1: Kontrol Tampil/Sembunyi Layer -->
+            <div class="toc-section">
+                <h4>Layer Peta</h4>
+                <label class="checkbox-item">
+                    <input type="checkbox" id="toggleLayerDesil" checked>
+                    <span>Sebaran Data Desil</span>
+                </label>
+
+                <label class="checkbox-item" style="margin-top: 10px;">
+                    <input type="checkbox" id="toggleLayerRemark">
+                    <span>Sebaran Data Desil KK Ganda </span>
+                </label>
+            </div>
+
+            <!-- Bagian 2: Filter Kategori Desil -->
+            <div class="toc-section">
+                <h4>Filter Kategori Desil</h4>
+                <select id="filterDesil">
+                    <option value="all">Tampilkan Semua Desil</option>
+
+                    <optgroup label="Kategori Desil">
+                        <option value="1">Desil 1 </option>
+                        <option value="2">Desil 2 </option>
+                        <option value="3">Desil 3 </option>
+                        <option value="4">Desil 4 </option>
+                    </optgroup>
+
+                    <optgroup label="Kategori KK Dengan Catatan ">
+                        <option value="kk_2">Satu rumah 2 KK </option>
+                        <option value="kk_3">Satu rumah 3 KK </option>
+                        <option value="kk_4">Satu rumah 4 KK </option>
+                        <option value="kk_5">Satu rumah 5 KK</option>
+                        <option value="rem_mampu">Ekonomi mampu</option>
+                        <option value="rem_luar">Diluar batas wilayah</option>
+                        <option value="rem_meninggal">Kepala keluarga meninggal</option>
+                        <option value="rem_pegawai">Kepala Keluarga Pegawai</option>
+                        
+
+                    </optgroup>
+
+
+                </select>
+            </div>
+
+            <!-- Bagian 3: Penghitung Jumlah Desil yang Diselect -->
+            <div class="toc-section">
+                <h4>Ringkasan Data Terpilih</h4>
+                <div class="stat-highlight">
+                    <span>Jumlah Terpilih:</span>
+                    <strong id="jumlahTerpilih">0</strong> <small>data</small>
+                </div>
+           
+
+                <!-- Rincian per Desil & Legenda Warna -->
+                <ul class="stat-list">
+                    <li>
+                        <span><i class="dot" style="background:#dc2626;"></i> Desil 1</span>
+                        <b id="count-1">0</b>
+                    </li>
+                    <li>
+                        <span><i class="dot" style="background:#ea580c;"></i> Desil 2</span>
+                        <b id="count-2">0</b>
+                    </li>
+                    <li>
+                        <span><i class="dot" style="background:#eab308;"></i> Desil 3</span>
+                        <b id="count-3">0</b>
+                    </li>
+                    <li>
+                        <span><i class="dot" style="background:#16a34a;"></i> Desil 4</span>
+                        <b id="count-4">0</b>
+                    </li>
+                </ul>
+            </div>
+        </aside>
+
+        <!-- Area Peta -->
+        <div class="map-wrapper">
+            <div id="map"></div>
+        </div>
+
+    </div>
+
+    <!-- JavaScript Leaflet.js -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+    <script src="https://unpkg.com/leaflet-control-geocoder/dist/Control.Geocoder.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyA_348a9TZDm_9-c-Z04OWY09hinFvxrU8" async defer></script>
+    <script src="https://unpkg.com/leaflet.gridlayer.googlemutant@latest/dist/Leaflet.GoogleMutant.js"></script>
+    <script src="Desil.js"></script>
+
+    <script>
+        // 1. Inisialisasi Peta di Kota Payakumbuh
+        const map = L.map('map').setView([-0.2202, 100.6308], 13);
+
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            attribution: '&copy; OpenStreetMap contributors'
+        }).addTo(map);
+
+        // 2. Fungsi Warna Berdasarkan Nilai Desil
+        function getWarnaDesil(desil) {
+            switch (parseInt(desil)) {
+                case 1: return "#dc2626"; // Merah
+                case 2: return "#ea580c"; // Oranye
+                case 3: return "#eab308"; // Kuning
+                case 4: return "#16a34a"; // Hijau
+                default: return "#3b82f6";
+            }
+        }
+
+        let geojsonDataAsli = null;
+        let layerDesil = null;
+
+        // 3. Memuat File GeoJSON Eksternal
+        fetch('data_desil.geojson')
+            .then(response => {
+                if (!response.ok) throw new Error('File data_desil.geojson tidak ditemukan');
+                return response.json();
+            })
+            .then(data => {
+                geojsonDataAsli = data;
+                hitungSemuaKategori(data); // Hitung rincian total per desil
+                tampilkanData("all");      // Tampilkan semua data awal
+            })
+            .catch(error => console.error('Error memuat GeoJSON:', error));
+
+        // 4. Menghitung Rincian Jumlah Tiap Desil dari Keseluruhan Data
+        function hitungSemuaKategori(data) {
+            const hitungan = { 1: 0, 2: 0, 3: 0, 4: 0 };
+
+            data.features.forEach(feature => {
+                const d = parseInt(feature.properties.desil || feature.properties.DESIL);
+                if (hitungan[d] !== undefined) {
+                    hitungan[d]++;
+                }
+            });
+
+            document.getElementById('count-1').textContent = hitungan[1];
+            document.getElementById('count-2').textContent = hitungan[2];
+            document.getElementById('count-3').textContent = hitungan[3];
+            document.getElementById('count-4').textContent = hitungan[4];
+        }
+
+        // 5. Menampilkan Data ke Peta & Menghitung Jumlah yang Terpilih
+        function tampilkanData(kategoriFilter) {
+            if (!geojsonDataAsli) return;
+            if (layerDesil) map.removeLayer(layerDesil);
+
+            let totalTerpilih = 0;
+
+            layerDesil = L.geoJSON(geojsonDataAsli, {
+                filter: function(feature) {
+                    const nilaiDesil = feature.properties.desil || feature.properties.DESIL;
+                    const lolosFilter = (kategoriFilter === "all") || (nilaiDesil == kategoriFilter);
+                    
+                    if (lolosFilter) {
+                        totalTerpilih++; // Tambah hitungan setiap fitur yang cocok
+                    }
+                    return lolosFilter;
+                },
+                pointToLayer: function(feature, latlng) {
+                    const nilaiDesil = feature.properties.desil || feature.properties.DESIL;
+                    return L.circleMarker(latlng, {
+                        radius: 7,
+                        fillColor: getWarnaDesil(nilaiDesil),
+                        color: "#ffffff",
+                        weight: 1.5,
+                        fillOpacity: 0.9
+                    });
+                },
+                style: function(feature) {
+                    const nilaiDesil = feature.properties.desil || feature.properties.DESIL;
+                    return {
+                        fillColor: getWarnaDesil(nilaiDesil),
+                        weight: 1.5,
+                        opacity: 1,
+                        color: 'white',
+                        fillOpacity: 0.7
+                    };
+                },
+                onEachFeature: function(feature, layer) {
+                    const p = feature.properties;
+                    const nama = p.nama || p.NAMA || p.kelurahan || p.KELURAHAN || '-';
+                    const kec = p.kecamatan || p.KECAMATAN || '-';
+                    const desil = p.desil || p.DESIL || '-';
+
+                    layer.bindPopup(`
+                        <b>Nama/Wilayah:</b> ${nama}<br>
+                        <b>Kecamatan:</b> ${kec}<br>
+                        <b>Kategori:</b> Desil ${desil}
+                    `);
+                }
+            });
+
+            // Perbarui angka jumlah terpilih di sidebar
+            document.getElementById('jumlahTerpilih').textContent = totalTerpilih;
+
+            // Tampilkan layer hanya jika checkbox TOC dicentang
+            if (document.getElementById('toggleLayerDesil').checked) {
+                layerDesil.addTo(map);
+            }
+        }
+
+        // 6. Event Listener Dropdown Filter
+        document.getElementById("filterDesil").addEventListener("change", function(e) {
+            tampilkanData(e.target.value);
+        });
+
+        // 7. Event Listener Checkbox On/Off Layer di TOC
+        document.getElementById("toggleLayerDesil").addEventListener("change", function(e) {
+            if (!layerDesil) return;
+            if (e.target.checked) {
+                layerDesil.addTo(map);
+            } else {
+                map.removeLayer(layerDesil);
+            }
+        });
+    </script>
+
+
+</body>
+</html>
